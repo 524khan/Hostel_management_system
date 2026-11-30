@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from hostel_managemment_system.views import home
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('your home is',home)
 ]
