@@ -60,3 +60,4 @@ urlpatterns = [
     path('api/', include('guests.urls')),
 ]
 path('api/', include('payments.urls')),
+path('api/', include('allocations.urls')),
