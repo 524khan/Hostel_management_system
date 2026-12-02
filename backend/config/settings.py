@@ -85,14 +85,15 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.oracle',
-        'NAME': os.getenv('ORACLE_SERVICE'),
-        'USER': os.getenv('ORACLE_USER'),
-        'PASSWORD': os.getenv('ORACLE_PASSWORD'),
-        'HOST': os.getenv('ORACLE_HOST'),
-        'PORT': os.getenv('ORACLE_PORT', '1521'),
+        'NAME': 'ORCLPDB',
+        'USER': 'HOSTEL_MANAGEMENT_SYSTEM',
+        'PASSWORD': os.getenv('HOSTEL@123'),
+        'HOST': '10.10.10.1',
+        'PORT': '1521',
     }
 }
 
