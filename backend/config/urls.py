@@ -64,3 +64,4 @@ path('api/', include('allocations.urls')),
 from django.urls import path, include
 path('api/', include('finance.urls')),
 path('api/', include('complaints.urls')),
+path('api/', include('food.urls')),
