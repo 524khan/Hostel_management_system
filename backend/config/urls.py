@@ -59,3 +59,4 @@ urlpatterns = [
     path('api/', include('employees.urls')),
     path('api/', include('guests.urls')),
 ]
+path('api/', include('payments.urls')),
