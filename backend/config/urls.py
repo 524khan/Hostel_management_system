@@ -38,3 +38,24 @@ urlpatterns = [
 
     path('api/', include('rooms.urls')),
 ]
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+
+    path('api/', include('members.urls')),
+    path('api/', include('rooms.urls')),
+    path('api/', include('employees.urls')),
+]
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+
+    path('api/', include('members.urls')),
+    path('api/', include('rooms.urls')),
+    path('api/', include('employees.urls')),
+    path('api/', include('guests.urls')),
+]
