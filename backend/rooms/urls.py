@@ -3,6 +3,10 @@ from .views import RoomViewSet
 
 router = DefaultRouter()
 
-router.register('rooms', RoomViewSet)
+router.register(
+    'rooms',
+    RoomViewSet,
+    basename='room'
+)
 
 urlpatterns = router.urls
