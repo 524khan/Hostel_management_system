@@ -4,7 +4,7 @@ from members.models import Member
 
 
 class Complaint(models.Model):
-    complaint_id = models.AutoField(primary_key=True)
+    complaint_d = models.AutoField(primary_key=True)
     status = models.CharField(max_length=20)
     description = models.CharField(max_length=100)
     complaint_date = models.DateField()
