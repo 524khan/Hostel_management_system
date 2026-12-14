@@ -1,11 +1,11 @@
 
 
 from rest_framework import serializers
-from .models import Employee
+from .models import Member
 
 
-class EmployeeSerializer(serializers.ModelSerializer):
+class MemberSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Employee
+        model = Member
         fields = "__all__"
-        read_only_fields = ["employee_id"]
+        read_only_fields = ["member_id"]
