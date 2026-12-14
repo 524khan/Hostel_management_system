@@ -1,16 +1,13 @@
+
 from rest_framework.permissions import BasePermission
 
 
 class IsAdminUser(BasePermission):
-
     def has_permission(self, request, view):
-
-        user = request.user
-
         return (
-            user.is_authenticated
+            request.user.is_authenticated
             and (
-                user.is_superuser
-                or user.groups.filter(name="Admin").exists()
+                request.user.is_superuser
+                or request.user.groups.filter(name="Admin").exists()
             )
         )
