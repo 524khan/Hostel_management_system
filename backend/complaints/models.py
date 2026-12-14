@@ -4,17 +4,23 @@ from members.models import Member
 
 
 class Complaint(models.Model):
-    complaint_id = models.AutoField(primary_key=True)
-    status = models.CharField(max_length=20)
-    description = models.CharField(max_length=100)
-    complaint_date = models.DateField()
+    complaint_id = models.AutoField(primary_key=True, db_column="COMPLAINT_ID")
+    status = models.CharField(max_length=20, db_column="STATUS")
+    description = models.CharField(max_length=100, null=True, blank=True, db_column="DESCRIPTION")
+    complaint_date = models.DateField(db_column="COMPLAINT_DATE")
 
     member = models.ForeignKey(
         Member,
         on_delete=models.DO_NOTHING,
-        db_column='MEMBER_ID'
+        null=True,
+        blank=True,
+        db_column="MEMBER_ID",
+        related_name="complaints"
     )
 
     class Meta:
         managed = False
-        db_table = 'COMPLAINT'
+        db_table = "COMPLAINT"
+
+    def __str__(self):
+        return f"Complaint {self.complaint_id}"
