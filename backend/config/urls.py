@@ -27,4 +27,5 @@ urlpatterns = [
 
     # Account management
     path("api/accounts/", include("accounts.urls")),
+    path("api-auth/", include("rest_framework.urls")),
 ]
