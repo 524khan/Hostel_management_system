@@ -90,9 +90,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.oracle',
-        'NAME': '127.0.0.1:1521/orclpdb',
-        'USER': 'projectmanager',
-        'PASSWORD': 'Hostel@2026',
+        'NAME': 'localhost:1521/orclpdb',
+        'USER': 'HOSTEL_MANAGEMENT_SYSTEMr',
+        'PASSWORD': 'hostel123'
+       
+       
     }
 }
 
