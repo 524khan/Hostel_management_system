@@ -3,6 +3,10 @@ from .views import MemberViewSet
 
 router = DefaultRouter()
 
-router.register('members', MemberViewSet)
+router.register(
+    'members',
+    MemberViewSet,
+    basename='member'
+)
 
 urlpatterns = router.urls

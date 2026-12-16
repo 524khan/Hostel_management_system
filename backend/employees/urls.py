@@ -3,6 +3,10 @@ from .views import EmployeeViewSet
 
 router = DefaultRouter()
 
-router.register('employees', EmployeeViewSet)
+router.register(
+    'employees',
+    EmployeeViewSet,
+    basename='employee'
+)
 
 urlpatterns = router.urls
