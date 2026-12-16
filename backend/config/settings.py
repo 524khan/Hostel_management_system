@@ -91,7 +91,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.oracle',
         'NAME': 'localhost:1521/orclpdb',
-        'USER': 'HOSTEL_MANAGEMENT_SYSTEMr',
+        'USER': 'HOSTEL_MANAGEMENT_SYSTEM',
         'PASSWORD': 'hostel123'
        
        
