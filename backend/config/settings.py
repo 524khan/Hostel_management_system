@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+      'dashboard',
     'rest_framework',
     'rest_framework_simplejwt',
         # Hostel Management Apps
@@ -53,6 +54,7 @@ INSTALLED_APPS = [
     'complaints',
     'food',
     'accounts',
+  
 ]
 
 MIDDLEWARE = [
