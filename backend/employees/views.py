@@ -21,17 +21,20 @@ class EmployeeViewSet(viewsets.ModelViewSet):
         ):
             return Employee.objects.all()
 
-        # Employee can access only their own record
-        if user.groups.filter(name="Employee").exists():
+        # Manager and Chef can access only their own record
+        if user.groups.filter(name="Manager").exists():
             from accounts.models import UserProfile
 
-            profile = UserProfile.objects.filter(user=user).first()
+            profile = UserProfile.objects.filter(
+                user=user
+            ).first()
 
             if profile and profile.employee_id:
                 return Employee.objects.filter(
                     employee_id=profile.employee_id
                 )
 
+        # Other users cannot access employee records
         return Employee.objects.none()
 
     def get_permissions(self):
