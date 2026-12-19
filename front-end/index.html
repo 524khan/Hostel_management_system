@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>HOSTEL MS</h2>
+
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="#" >Members</a>
+            <a href="#">Rooms</a>
+            <a href="#">Employees</a>
+            <a href="#">Guests</a>
+            <a href="#">Payments</a>
+            <a href="#">Room Allocation</a>
+            <a href="#">Income</a>
+            <a href="#">Expenses</a>
+            <a href="#">Complaints</a>
+            <a href="#">Food</a>
+            <a href="#">Menus</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Dashboard</h2>
+            <span>Hostel Administrator</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to Hostel Management System</h2>
+            <p>Manage your hostel activities from one place.</p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Members</h3>
+                <p>Manage hostel members</p>
+            </div>
+
+            <div class="card">
+                <h3>Rooms</h3>
+                <p>Manage hostel rooms</p>
+            </div>
+
+            <div class="card">
+                <h3>Employees</h3>
+                <p>Manage employees</p>
+            </div>
+
+            <div class="card">
+                <h3>Payments</h3>
+                <p>Manage payments</p>
+            </div>
+
+        </section>
+
+        <section class="information">
+            <h3>System Information</h3>
+            <p>Use the sidebar to access the different hostel management modules.</p>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script>
+    if (!localStorage.getItem("accessToken")) {
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", function () {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>
