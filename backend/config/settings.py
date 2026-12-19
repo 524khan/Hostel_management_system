@@ -90,13 +90,13 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.oracle',
-        'NAME': 'localhost:1521/orclpdb',
-        'USER': 'HOSTEL_MANAGEMENT_SYSTEM',
-        'PASSWORD': 'hostel123'
-       
-       
+        'NAME': '127.0.0.1:1521/orclpdb',
+        'USER': 'projectmanager',
+        'PASSWORD': 'Hostel@2026',
     }
 }
+
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
