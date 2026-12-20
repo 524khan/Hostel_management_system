@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel Management</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="members.html">Members</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="employees.html">Employees</a>
+        <a href="guests.html" class="active">Guests</a>
+        <a href="#">Payments</a>
+        <a href="#">Room Allocation</a>
+        <a href="#">Income</a>
+        <a href="#">Expenses</a>
+        <a href="#">Complaints</a>
+        <a href="#">Food</a>
+        <a href="#">Menu</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </aside>
+
+    <main class="main-content guests-page">
+
+        <div class="members-header">
+            <h1>Guest Management</h1>
+            <p>Manage hostel guests and their room information.</p>
+        </div>
+
+        <div class="member-summary">
+            <div class="card">
+                <h3>Total Guests</h3>
+                <h2 id="totalGuests">0</h2>
+            </div>
+        </div>
+
+        <section class="member-form-section">
+            <h2 id="formTitle">Add New Guest</h2>
+
+            <form id="guestForm">
+                <input type="hidden" id="guestId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+
+                    <div>
+                        <label>Phone</label>
+                        <input type="text" id="phone">
+                    </div>
+
+                    <div>
+                        <label>Room</label>
+                        <select id="roomId">
+                            <option value="">Select Room</option>
+                            <option value="1">Room 101</option>
+                            <option value="2">Room 102</option>
+                            <option value="3">Room 103</option>
+                            <option value="4">Room 104</option>
+                            <option value="5">Room 105</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Enter Date</label>
+                        <input type="date" id="enterDate" required>
+                    </div>
+
+                    <div>
+                        <label>Exit Date</label>
+                        <input type="date" id="exitDate" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveGuestBtn">Add Guest</button>
+                    <button type="reset" id="cancelGuestBtn">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="members-table-section">
+            <h2>Guests List</h2>
+
+            <input
+                type="text"
+                id="searchGuest"
+                placeholder="Search guests..."
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest ID</th>
+                            <th>Full Name</th>
+                            <th>Phone</th>
+                            <th>Room ID</th>
+                            <th>Enter Date</th>
+                            <th>Exit Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="guestTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/guests.js"></script>
+</body>
+</html>

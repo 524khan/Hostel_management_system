@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html" class="active">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content members-page">
+
+        <header class="members-header">
+            <div>
+                <h1>Members Management</h1>
+                <p>Manage all hostel members in one place.</p>
+            </div>
+
+            <button class="add-member-btn" id="showFormBtn">
+                + Add New Member
+            </button>
+        </header>
+
+        <section class="member-summary">
+            <div class="member-stat-card">
+                <span>Total Members</span>
+                <h2 id="totalMembers">0</h2>
+            </div>
+        </section>
+
+        <section class="member-form-section" id="memberFormSection" hidden>
+
+            <h2 id="formTitle">Add New Member</h2>
+
+            <form id="memberForm">
+
+                <input type="hidden" id="memberId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName"
+                               maxlength="20" required>
+                    </div>
+
+                    <div>
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName"
+                               maxlength="20" required>
+                    </div>
+
+                    <div>
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" maxlength="15">
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" maxlength="50">
+                    </div>
+
+                    <div>
+                        <label for="position">Position</label>
+                        <input type="text" id="position" maxlength="20">
+                    </div>
+
+                    <div>
+                        <label for="registrationDate">Registration Date *</label>
+                        <input type="date" id="registrationDate" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveMemberBtn">
+                        Save Member
+                    </button>
+
+                    <button type="button" id="cancelFormBtn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="members-table-section">
+
+            <div class="table-heading">
+                <h2>Members List</h2>
+
+                <input
+                    type="search"
+                    id="searchMember"
+                    placeholder="Search members..."
+                >
+            </div>
+
+            <div id="statusMessage" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Position</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="membersTableBody">
+                        <tr>
+                            <td colspan="8">Loading members...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/members.js"></script>
+</body>
+</html>
