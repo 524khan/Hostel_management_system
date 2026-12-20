@@ -4,59 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Management</title>
+    <title>Payments - Hostel Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="dashboard-container">
+    <div id="app"></div>
 
-    <aside class="sidebar">
-        <h2>Hostel Management</h2>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="members.html">Members</a>
-        <a href="rooms.html">Rooms</a>
-        <a href="employees.html">Employees</a>
-        <a href="guests.html">Guests</a>
-        <a href="payments.html" class="active">Payments</a>
-        <a href="#">Room Allocation</a>
-        <a href="#">Income</a>
-        <a href="#">Expenses</a>
-        <a href="#">Complaints</a>
-        <a href="#">Food</a>
-        <a href="#">Menu</a>
-        <a href="#" id="logoutBtn">Logout</a>
-    </aside>
+    <template id="page-template">
 
-    <main class="main-content payments-page">
+        <!-- Page Header -->
+        <header class="members-header">
+            <div>
+                <h1>Payment Management</h1>
+                <p>Manage member payments and payment records.</p>
+            </div>
 
-        <div class="members-header">
-            <h1>Payment Management</h1>
-            <p>Manage member payments and payment records.</p>
-        </div>
+            <button class="add-member-btn" id="showPaymentFormBtn">
+                + Add New Payment
+            </button>
+        </header>
 
-        <div class="member-summary">
-            <div class="card">
-                <h3>Total Payments</h3>
+        <!-- Payment Summary -->
+        <section class="member-summary">
+
+            <div class="member-stat-card">
+                <span>Total Payments</span>
                 <h2 id="totalPayments">0</h2>
             </div>
 
-            <div class="card">
-                <h3>Total Payment Amount</h3>
+            <div class="member-stat-card">
+                <span>Total Payment Amount</span>
                 <h2 id="totalPaymentAmount">0</h2>
             </div>
-        </div>
 
-        <section class="member-form-section">
+        </section>
+
+        <!-- Payment Form -->
+        <section class="member-form-section" id="paymentFormSection" hidden>
+
             <h2 id="formTitle">Add New Payment</h2>
 
             <form id="paymentForm">
+
                 <input type="hidden" id="paymentId">
 
                 <div class="form-grid">
 
                     <div>
-                        <label for="paymentType">Payment Type</label>
+                        <label for="paymentType">Payment Type *</label>
                         <select id="paymentType" required>
                             <option value="">Select Payment Type</option>
                             <option value="Room Rent">Room Rent</option>
@@ -66,8 +62,14 @@
                     </div>
 
                     <div>
-                        <label for="amount">Amount</label>
-                        <input type="number" id="amount" min="0.01" step="0.01" required>
+                        <label for="amount">Amount *</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
                     </div>
 
                     <div>
@@ -81,7 +83,7 @@
                     </div>
 
                     <div>
-                        <label for="paymentDate">Payment Date</label>
+                        <label for="paymentDate">Payment Date *</label>
                         <input type="date" id="paymentDate" required>
                     </div>
 
@@ -100,22 +102,38 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" id="savePaymentBtn">Add Payment</button>
-                    <button type="reset" id="cancelPaymentBtn">Clear</button>
+
+                    <button type="submit" id="savePaymentBtn">
+                        Save Payment
+                    </button>
+
+                    <button type="button" id="cancelPaymentBtn">
+                        Cancel
+                    </button>
+
                 </div>
+
             </form>
+
         </section>
 
+        <!-- Payments Table -->
         <section class="members-table-section">
-            <h2>Payments List</h2>
 
-            <input
-                type="text"
-                id="searchPayment"
-                placeholder="Search payments..."
-            >
+            <div class="table-heading">
+                <h2>Payments List</h2>
 
-            <div class="table-container">
+                <input
+                    type="search"
+                    id="searchPayment"
+                    placeholder="Search payments..."
+                >
+            </div>
+
+            <div id="paymentStatusMessage" role="status"></div>
+
+            <div class="table-wrapper">
+
                 <table>
                     <thead>
                         <tr>
@@ -129,14 +147,21 @@
                         </tr>
                     </thead>
 
-                    <tbody id="paymentTableBody"></tbody>
+                    <tbody id="paymentTableBody">
+                        <tr>
+                            <td colspan="7">Loading payments...</td>
+                        </tr>
+                    </tbody>
                 </table>
+
             </div>
+
         </section>
 
-    </main>
-</div>
+    </template>
 
-<script src="js/payments.js"></script>
+    <script src="layout.js"></script>
+    <script src="js/payments.js"></script>
+
 </body>
 </html>

@@ -4,45 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guest Management</title>
+    <title>Guests - Hostel Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="dashboard-container">
+    <div id="app"></div>
 
-    <aside class="sidebar">
-        <h2>Hostel Management</h2>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="members.html">Members</a>
-        <a href="rooms.html">Rooms</a>
-        <a href="employees.html">Employees</a>
-        <a href="guests.html" class="active">Guests</a>
-        <a href="#">Payments</a>
-        <a href="#">Room Allocation</a>
-        <a href="#">Income</a>
-        <a href="#">Expenses</a>
-        <a href="#">Complaints</a>
-        <a href="#">Food</a>
-        <a href="#">Menu</a>
-        <a href="#" id="logoutBtn">Logout</a>
-    </aside>
+    <template id="page-template">
 
-    <main class="main-content guests-page">
+        <header class="members-header">
+            <div>
+                <h1>Guests Management</h1>
+                <p>Manage all hostel guests in one place.</p>
+            </div>
 
-        <div class="members-header">
-            <h1>Guest Management</h1>
-            <p>Manage guest information and room visits.</p>
-        </div>
+            <button class="add-member-btn" id="showGuestFormBtn">
+                + Add New Guest
+            </button>
+        </header>
 
-        <div class="member-summary">
-            <div class="card">
-                <h3>Total Guests</h3>
+        <section class="member-summary">
+            <div class="member-stat-card">
+                <span>Total Guests</span>
                 <h2 id="totalGuests">0</h2>
             </div>
-        </div>
+        </section>
 
-        <section class="member-form-section">
+        <section class="member-form-section" id="guestFormSection" hidden>
+
             <h2 id="formTitle">Add New Guest</h2>
 
             <form id="guestForm">
@@ -51,12 +42,12 @@
                 <div class="form-grid">
 
                     <div>
-                        <label for="firstName">First Name</label>
+                        <label for="firstName">First Name *</label>
                         <input type="text" id="firstName" required>
                     </div>
 
                     <div>
-                        <label for="lastName">Last Name</label>
+                        <label for="lastName">Last Name *</label>
                         <input type="text" id="lastName" required>
                     </div>
 
@@ -78,36 +69,50 @@
                     </div>
 
                     <div>
-                        <label for="enterDate">Enter Date</label>
+                        <label for="enterDate">Enter Date *</label>
                         <input type="date" id="enterDate" required>
                     </div>
 
                     <div>
-                        <label for="exitDate">Exit Date</label>
+                        <label for="exitDate">Exit Date *</label>
                         <input type="date" id="exitDate" required>
                     </div>
 
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" id="saveGuestBtn">Add Guest</button>
-                    <button type="reset" id="cancelGuestBtn">Clear</button>
+                    <button type="submit" id="saveGuestBtn">
+                        Save Guest
+                    </button>
+
+                    <button type="button" id="cancelGuestBtn">
+                        Cancel
+                    </button>
                 </div>
             </form>
         </section>
 
         <section class="members-table-section">
-            <h2>Guests List</h2>
 
-            <input type="text" id="searchGuest"
-                   placeholder="Search guests...">
+            <div class="table-heading">
+                <h2>Guests List</h2>
 
-            <div class="table-container">
+                <input
+                    type="search"
+                    id="searchGuest"
+                    placeholder="Search guests..."
+                >
+            </div>
+
+            <div id="guestStatusMessage" role="status"></div>
+
+            <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
                             <th>Guest ID</th>
-                            <th>Full Name</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
                             <th>Phone</th>
                             <th>Room ID</th>
                             <th>Enter Date</th>
@@ -115,14 +120,17 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
+
                     <tbody id="guestTableBody"></tbody>
                 </table>
             </div>
+
         </section>
 
-    </main>
-</div>
+    </template>
 
-<script src="js/guests.js"></script>
+    <script src="layout.js"></script>
+    <script src="js/guests.js"></script>
+
 </body>
 </html>

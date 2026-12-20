@@ -9,28 +9,9 @@
 </head>
 <body>
 
-<div class="dashboard-container">
+    <div id="app"></div>
 
-    <aside class="sidebar">
-        <h2>Hostel System</h2>
-        <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="members.html">Members</a>
-            <a href="rooms.html">Rooms</a>
-            <a href="employees.html" class="active">Employees</a>
-            <a href="guests.html">Guests</a>
-            <a href="payments.html">Payments</a>
-            <a href="allocations.html">Room Allocation</a>
-            <a href="income.html">Income</a>
-            <a href="expenses.html">Expenses</a>
-            <a href="complaints.html">Complaints</a>
-            <a href="food.html">Food</a>
-            <a href="menu.html">Menu</a>
-        </nav>
-        <button onclick="logout()">Logout</button>
-    </aside>
-
-    <main class="main-content employees-page">
+    <template id="page-template">
 
         <header class="employees-header">
             <h1>Employee Management</h1>
@@ -42,6 +23,7 @@
                 <h3>Total Employees</h3>
                 <h2 id="totalEmployees">0</h2>
             </div>
+
             <div class="card">
                 <h3>Monthly Salary</h3>
                 <h2 id="totalSalary">0</h2>
@@ -88,8 +70,7 @@
 
                     <div>
                         <label for="salary">Salary</label>
-                        <input type="number" id="salary"
-                               min="0" step="0.01">
+                        <input type="number" id="salary" min="0" step="0.01">
                     </div>
 
                 </div>
@@ -99,8 +80,12 @@
                         Add Employee
                     </button>
 
-                    <button type="button" id="cancelEmployeeEdit"
-                            onclick="resetEmployeeForm()" hidden>
+                    <button
+                        type="button"
+                        id="cancelEmployeeEdit"
+                        onclick="resetEmployeeForm()"
+                        hidden
+                    >
                         Cancel
                     </button>
                 </div>
@@ -111,8 +96,12 @@
 
             <div class="employee-table-header">
                 <h2>Employees List</h2>
-                <input type="text" id="employeeSearch"
-                       placeholder="Search employees...">
+
+                <input
+                    type="text"
+                    id="employeeSearch"
+                    placeholder="Search employees..."
+                >
             </div>
 
             <div class="employee-table-wrapper">
@@ -129,15 +118,17 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
+
                     <tbody id="employeesTableBody"></tbody>
                 </table>
             </div>
 
         </section>
 
-    </main>
-</div>
+    </template>
 
-<script src="js/employees.js"></script>
+    <script src="layout.js"></script>
+    <script src="js/employees.js"></script>
+
 </body>
 </html>
