@@ -79,7 +79,6 @@ function displayGuests(data) {
 
         actions.append(editButton, deleteButton);
         row.appendChild(actions);
-
         guestTableBody.appendChild(row);
     });
 
@@ -111,10 +110,7 @@ guestForm.addEventListener("submit", function(event) {
         );
 
         if (index !== -1) {
-            guests[index] = {
-                ...guests[index],
-                ...guestData
-            };
+            guests[index] = { ...guests[index], ...guestData };
         }
     } else {
         guests.push({
@@ -133,7 +129,6 @@ guestForm.addEventListener("submit", function(event) {
 
 function editGuest(id) {
     const guest = guests.find(item => item.guest_id === id);
-
     if (!guest) return;
 
     document.getElementById("guestId").value = guest.guest_id;

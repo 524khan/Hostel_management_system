@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Allocation - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="allocations-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html" class="active">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Room Allocation</h1>
+                <p>Manage member room allocations</p>
+            </div>
+        </header>
+
+        <section class="allocation-summary">
+            <div class="card">
+                <h3>Total Allocations</h3>
+                <h2 id="totalAllocations">0</h2>
+            </div>
+        </section>
+
+        <section class="allocation-form-section">
+
+            <h2 id="formTitle">Add New Allocation</h2>
+
+            <form id="allocationForm">
+
+                <input type="hidden" id="allocationId">
+
+                <div class="allocation-form-grid">
+
+                    <div>
+                        <label for="member">Member</label>
+                        <select id="member" required>
+                            <option value="">Select Member</option>
+                            <option value="1">Ahmad Ahmadi (ID: 1)</option>
+                            <option value="2">Ali Hassani (ID: 2)</option>
+                            <option value="3">Sahar Khan (ID: 3)</option>
+                            <option value="4">Mohammad Rahimi (ID: 4)</option>
+                            <option value="5">Sadiq Hassani (ID: 5)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="room">Room</label>
+                        <select id="room" required>
+                            <option value="">Select Room</option>
+                            <option value="1">Room 101 (ID: 1)</option>
+                            <option value="2">Room 102 (ID: 2)</option>
+                            <option value="3">Room 103 (ID: 3)</option>
+                            <option value="4">Room 104 (ID: 4)</option>
+                            <option value="5">Room 105 (ID: 5)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="checkInDate">Check-in Date</label>
+                        <input type="date" id="checkInDate" required>
+                    </div>
+
+                    <div>
+                        <label for="checkOutDate">Check-out Date</label>
+                        <input type="date" id="checkOutDate" required>
+                    </div>
+
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="allocation-buttons">
+                    <button type="submit" id="saveAllocationBtn">
+                        Add Allocation
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" onclick="resetAllocationForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="allocation-table-section">
+
+            <div class="allocation-table-header">
+                <h2>Room Allocation List</h2>
+                <input
+                    type="text"
+                    id="searchAllocation"
+                    placeholder="Search allocations..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Allocation ID</th>
+                            <th>Member</th>
+                            <th>Room</th>
+                            <th>Check-in Date</th>
+                            <th>Check-out Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allocationTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/allocations.js"></script>
+
+</body>
+</html>

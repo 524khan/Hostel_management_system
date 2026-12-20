@@ -32,7 +32,7 @@
 
         <div class="members-header">
             <h1>Guest Management</h1>
-            <p>Manage hostel guests and their room information.</p>
+            <p>Manage guest information and room visits.</p>
         </div>
 
         <div class="member-summary">
@@ -51,22 +51,22 @@
                 <div class="form-grid">
 
                     <div>
-                        <label>First Name</label>
+                        <label for="firstName">First Name</label>
                         <input type="text" id="firstName" required>
                     </div>
 
                     <div>
-                        <label>Last Name</label>
+                        <label for="lastName">Last Name</label>
                         <input type="text" id="lastName" required>
                     </div>
 
                     <div>
-                        <label>Phone</label>
+                        <label for="phone">Phone</label>
                         <input type="text" id="phone">
                     </div>
 
                     <div>
-                        <label>Room</label>
+                        <label for="roomId">Room</label>
                         <select id="roomId">
                             <option value="">Select Room</option>
                             <option value="1">Room 101</option>
@@ -78,12 +78,12 @@
                     </div>
 
                     <div>
-                        <label>Enter Date</label>
+                        <label for="enterDate">Enter Date</label>
                         <input type="date" id="enterDate" required>
                     </div>
 
                     <div>
-                        <label>Exit Date</label>
+                        <label for="exitDate">Exit Date</label>
                         <input type="date" id="exitDate" required>
                     </div>
 
@@ -99,11 +99,8 @@
         <section class="members-table-section">
             <h2>Guests List</h2>
 
-            <input
-                type="text"
-                id="searchGuest"
-                placeholder="Search guests..."
-            >
+            <input type="text" id="searchGuest"
+                   placeholder="Search guests...">
 
             <div class="table-container">
                 <table>
@@ -118,7 +115,6 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-
                     <tbody id="guestTableBody"></tbody>
                 </table>
             </div>

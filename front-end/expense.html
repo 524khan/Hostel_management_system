@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="expenses-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html" class="active">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Expense Management</h1>
+                <p>Manage and track hostel expenses</p>
+            </div>
+        </header>
+
+        <section class="expense-summary">
+            <div class="card">
+                <h3>Total Expense Records</h3>
+                <h2 id="totalExpenseRecords">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expense Amount</h3>
+                <h2 id="totalExpenseAmount">0.00</h2>
+            </div>
+        </section>
+
+        <section class="expense-form-section">
+
+            <h2 id="formTitle">Add New Expense</h2>
+
+            <form id="expenseForm">
+
+                <input type="hidden" id="expenseId">
+
+                <div class="expense-form-grid">
+
+                    <div>
+                        <label for="expenseType">Expense Type</label>
+                        <select id="expenseType" required>
+                            <option value="">Select Expense Type</option>
+                            <option value="Food">Food</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
+                    </div>
+
+                    <div>
+                        <label for="expenseDate">Expense Date</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <input type="text" id="description" maxlength="100" placeholder="Enter description">
+                    </div>
+
+                </div>
+
+                <div class="expense-buttons">
+                    <button type="submit" id="saveExpenseBtn">Add Expense</button>
+
+                    <button type="button" id="cancelEditBtn" onclick="resetExpenseForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="expense-table-section">
+
+            <div class="expense-table-header">
+                <h2>Expense Records</h2>
+                <input type="text" id="searchExpense" placeholder="Search expenses...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expense ID</th>
+                            <th>Expense Type</th>
+                            <th>Description</th>
+                            <th>Expense Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/expenses.js"></script>
+
+</body>
+</html>

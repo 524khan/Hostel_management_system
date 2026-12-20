@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel Management</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="members.html">Members</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="employees.html">Employees</a>
+        <a href="guests.html">Guests</a>
+        <a href="payments.html" class="active">Payments</a>
+        <a href="#">Room Allocation</a>
+        <a href="#">Income</a>
+        <a href="#">Expenses</a>
+        <a href="#">Complaints</a>
+        <a href="#">Food</a>
+        <a href="#">Menu</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </aside>
+
+    <main class="main-content payments-page">
+
+        <div class="members-header">
+            <h1>Payment Management</h1>
+            <p>Manage member payments and payment records.</p>
+        </div>
+
+        <div class="member-summary">
+            <div class="card">
+                <h3>Total Payments</h3>
+                <h2 id="totalPayments">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Payment Amount</h3>
+                <h2 id="totalPaymentAmount">0</h2>
+            </div>
+        </div>
+
+        <section class="member-form-section">
+            <h2 id="formTitle">Add New Payment</h2>
+
+            <form id="paymentForm">
+                <input type="hidden" id="paymentId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="paymentType">Payment Type</label>
+                        <select id="paymentType" required>
+                            <option value="">Select Payment Type</option>
+                            <option value="Room Rent">Room Rent</option>
+                            <option value="Food">Food</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod">
+                            <option value="">Select Method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Mobile Money">Mobile Money</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="paymentDate">Payment Date</label>
+                        <input type="date" id="paymentDate" required>
+                    </div>
+
+                    <div>
+                        <label for="memberId">Member</label>
+                        <select id="memberId">
+                            <option value="">Select Member</option>
+                            <option value="1">Member 1 - Ahmad Ahmadi</option>
+                            <option value="2">Member 2 - Ali Hassani</option>
+                            <option value="3">Member 3 - Mohammad Rahimi</option>
+                            <option value="4">Member 4 - Sahar Khan</option>
+                            <option value="5">Member 5 - Sadiq Hassani</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="savePaymentBtn">Add Payment</button>
+                    <button type="reset" id="cancelPaymentBtn">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="members-table-section">
+            <h2>Payments List</h2>
+
+            <input
+                type="text"
+                id="searchPayment"
+                placeholder="Search payments..."
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Payment Type</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Payment Date</th>
+                            <th>Member ID</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/payments.js"></script>
+</body>
+</html>

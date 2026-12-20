@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Management - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="income-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html" class="active">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Income Management</h1>
+                <p>Manage and track hostel income</p>
+            </div>
+        </header>
+
+        <section class="income-summary">
+            <div class="card">
+                <h3>Total Income Records</h3>
+                <h2 id="totalIncomeRecords">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Income Amount</h3>
+                <h2 id="totalIncomeAmount">0.00</h2>
+            </div>
+        </section>
+
+        <section class="income-form-section">
+
+            <h2 id="formTitle">Add New Income</h2>
+
+            <form id="incomeForm">
+
+                <input type="hidden" id="incomeId">
+
+                <div class="income-form-grid">
+
+                    <div>
+                        <label for="incomeType">Income Type</label>
+                        <select id="incomeType" required>
+                            <option value="">Select Income Type</option>
+                            <option value="Room Rent">Room Rent</option>
+                            <option value="Food">Food</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
+                    </div>
+
+                    <div>
+                        <label for="incomeDate">Income Date</label>
+                        <input type="date" id="incomeDate" required>
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <input type="text" id="description" maxlength="100" placeholder="Enter description">
+                    </div>
+
+                </div>
+
+                <div class="income-buttons">
+                    <button type="submit" id="saveIncomeBtn">Add Income</button>
+
+                    <button type="button" id="cancelEditBtn" onclick="resetIncomeForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="income-table-section">
+
+            <div class="income-table-header">
+                <h2>Income Records</h2>
+                <input type="text" id="searchIncome" placeholder="Search income...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Income ID</th>
+                            <th>Income Type</th>
+                            <th>Description</th>
+                            <th>Income Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="incomeTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/income.js"></script>
+
+</body>
+</html>
