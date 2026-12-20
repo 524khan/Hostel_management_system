@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt',
+    'corsheaders',
         # Hostel Management Apps
     'members',
     'rooms',
@@ -58,13 +59,15 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+
+    'corsheaders.middleware.CorsMiddleware',
+
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
@@ -90,13 +93,13 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.oracle',
-        'NAME': 'localhost:1521/orclpdb',
-        'USER': 'HOSTEL_MANAGEMENT_SYSTEM',
-        'PASSWORD': 'hostel123'
-       
-       
+        'NAME': '127.0.0.1:1521/orclpdb',
+        'USER': 'projectmanager',
+        'PASSWORD': 'Hostel@2026',
     }
 }
+
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -160,3 +163,7 @@ SIMPLE_JWT = {
 }
 LOGIN_REDIRECT_URL = "/api/accounts/create/"
 LOGOUT_REDIRECT_URL = "/api-auth/login/"
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5501",
+    "http://localhost:5501",
+]

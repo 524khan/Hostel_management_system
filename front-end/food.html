@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Management - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="food-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html" class="active">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Food Management</h1>
+                <p>Manage hostel food records and prices</p>
+            </div>
+        </header>
+
+        <section class="food-summary">
+            <div class="card">
+                <h3>Total Food Records</h3>
+                <h2 id="totalFood">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Breakfast Items</h3>
+                <h2 id="breakfastCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Lunch Items</h3>
+                <h2 id="lunchCount">0</h2>
+            </div>
+        </section>
+
+        <section class="food-form-section">
+
+            <h2 id="foodFormTitle">Add New Food</h2>
+
+            <form id="foodForm">
+
+                <input type="hidden" id="foodId">
+
+                <div class="food-form-grid">
+
+                    <div>
+                        <label for="foodName">Food Name</label>
+                        <input type="text" id="foodName"
+                            maxlength="30" placeholder="Enter food name" required>
+                    </div>
+
+                    <div>
+                        <label for="foodType">Food Type</label>
+                        <select id="foodType" required>
+                            <option value="">Select Food Type</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="foodDate">Food Date</label>
+                        <input type="date" id="foodDate" required>
+                    </div>
+
+                    <div>
+                        <label for="foodPrice">Price</label>
+                        <input type="number" id="foodPrice"
+                            min="0" step="0.01" placeholder="Enter price" required>
+                    </div>
+
+                </div>
+
+                <div class="food-buttons">
+                    <button type="submit" id="saveFoodBtn">Add Food</button>
+                    <button type="button" id="cancelFoodBtn"
+                        onclick="resetFoodForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="food-table-section">
+
+            <div class="food-table-header">
+                <h2>Food List</h2>
+                <input type="text" id="searchFood"
+                    placeholder="Search food...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food ID</th>
+                            <th>Food Name</th>
+                            <th>Food Type</th>
+                            <th>Food Date</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="foodTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/food.js"></script>
+
+</body>
+</html>
