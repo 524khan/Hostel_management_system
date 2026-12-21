@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Dashboard</h1>
+            <p>Welcome to Hostel Management System</p>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Members</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Rooms</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Employees</h3>
+                <p>0</p>
+            </div>
+
+        </section>
+
+        <section class="welcome-card">
+            <h2>Hostel Management System</h2>
+            <p>Manage members, rooms, employees, payments and other hostel activities from one place.</p>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

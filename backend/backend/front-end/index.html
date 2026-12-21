@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-card">
+        <div class="login-icon">🏢</div>
+
+        <h1>Hostel Management</h1>
+        <p class="login-subtitle">Welcome back! Please login to your account.</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit" id="loginButton">Login</button>
+
+            <p id="message"></p>
+        </form>
+
+        <p class="login-footer">Hostel Management System</p>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
