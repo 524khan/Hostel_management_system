@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="complaints-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html" class="active">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Complaint Management</h1>
+                <p>Manage and review hostel complaints</p>
+            </div>
+        </header>
+
+        <section class="complaint-summary">
+            <div class="card">
+                <h3>Total Complaints</h3>
+                <h2 id="totalComplaints">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Complaints</h3>
+                <h2 id="pendingComplaints">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Resolved Complaints</h3>
+                <h2 id="resolvedComplaints">0</h2>
+            </div>
+        </section>
+
+        <section class="complaint-form-section">
+
+            <h2 id="formTitle">Submit New Complaint</h2>
+
+            <form id="complaintForm">
+
+                <input type="hidden" id="complaintId">
+
+                <div class="complaint-form-grid">
+
+                    <div>
+                        <label for="member">Member</label>
+                        <select id="member" required>
+                            <option value="">Select Member</option>
+                            <option value="1">Ahmad Ahmadi (ID: 1)</option>
+                            <option value="2">Ali Hassani (ID: 2)</option>
+                            <option value="3">Sahar Khan (ID: 3)</option>
+                            <option value="4">Mohammad Rahimi (ID: 4)</option>
+                            <option value="5">Sadiq Hassani (ID: 5)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="complaintDate">Complaint Date</label>
+                        <input type="date" id="complaintDate" required>
+                    </div>
+
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <textarea id="description" maxlength="100"
+                            placeholder="Describe the complaint..." rows="3"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="complaint-buttons">
+                    <button type="submit" id="saveComplaintBtn">
+                        Submit Complaint
+                    </button>
+
+                    <button type="button" id="cancelEditBtn"
+                        onclick="resetComplaintForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="complaint-table-section">
+
+            <div class="complaint-table-header">
+                <h2>Complaint List</h2>
+                <input type="text" id="searchComplaint"
+                    placeholder="Search complaints...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Member</th>
+                            <th>Description</th>
+                            <th>Complaint Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/complaints.js"></script>
+
+</body>
+</html>
