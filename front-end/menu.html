@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management - Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="menu-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Hostel System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="members.html">Members</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="employees.html">Employees</a>
+            <a href="guests.html">Guests</a>
+            <a href="payments.html">Payments</a>
+            <a href="allocations.html">Room Allocation</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="food.html">Food</a>
+            <a href="menu.html" class="active">Menu</a>
+        </nav>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Menu Management</h1>
+                <p>Create menus and assign food items to meals</p>
+            </div>
+        </header>
+
+        <section class="menu-summary">
+            <div class="card">
+                <h3>Total Menus</h3>
+                <h2 id="totalMenus">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Breakfast Menus</h3>
+                <h2 id="breakfastMenus">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Lunch Menus</h3>
+                <h2 id="lunchMenus">0</h2>
+            </div>
+        </section>
+
+        <section class="menu-form-section">
+
+            <h2 id="menuFormTitle">Create New Menu</h2>
+
+            <form id="menuForm">
+
+                <input type="hidden" id="menuId">
+
+                <div class="menu-form-grid">
+
+                    <div>
+                        <label for="menuType">Menu Type</label>
+                        <select id="menuType" required>
+                            <option value="">Select Menu Type</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Special">Special</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="mealType">Meal Type</label>
+                        <select id="mealType" required>
+                            <option value="">Select Meal Type</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="menuDate">Menu Date</label>
+                        <input type="date" id="menuDate">
+                    </div>
+
+                </div>
+
+                <div class="menu-buttons">
+                    <button type="submit" id="saveMenuBtn">Add Menu</button>
+                    <button type="button" id="cancelMenuBtn"
+                        onclick="resetMenuForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="menu-item-form-section">
+
+            <h2 id="itemFormTitle">Assign Food to Menu</h2>
+
+            <form id="menuItemForm">
+
+                <input type="hidden" id="menuItemId">
+
+                <div class="menu-form-grid">
+
+                    <div>
+                        <label for="selectMenu">Select Menu</label>
+                        <select id="selectMenu" required>
+                            <option value="">Select Menu</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="selectFood">Select Food</label>
+                        <select id="selectFood" required>
+                            <option value="">Select Food</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="menu-buttons">
+                    <button type="submit" id="saveMenuItemBtn">Assign Food</button>
+                    <button type="button" id="cancelMenuItemBtn"
+                        onclick="resetMenuItemForm()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="menu-table-section">
+
+            <div class="menu-table-header">
+                <h2>Menu List</h2>
+                <input type="text" id="searchMenu" placeholder="Search menus...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Menu ID</th>
+                            <th>Menu Type</th>
+                            <th>Meal Type</th>
+                            <th>Menu Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="menuTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="menu-item-table-section">
+
+            <h2>Assigned Food Items</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Menu Item ID</th>
+                            <th>Menu</th>
+                            <th>Food</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="menuItemTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/menu.js"></script>
+
+</body>
+</html>
